@@ -20,10 +20,11 @@ const { URLSearchParams, URL } = require('url')
 const { APP_CONF } = require('../util/config.json')
 
 // 预先读取匿名token并缓存
-const anonymous_token = fs.readFileSync(
-  path.resolve(tmpPath, './anonymous_token'),
-  'utf-8',
-)
+const anonymousTokenPath = path.resolve(tmpPath, './anonymous_token')
+if (!fs.existsSync(anonymousTokenPath)) {
+  fs.writeFileSync(anonymousTokenPath, '', 'utf-8')
+}
+const anonymous_token = fs.readFileSync(anonymousTokenPath, 'utf-8')
 
 // 预先绑定常用函数和常量
 const floor = Math.floor
